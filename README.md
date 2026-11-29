@@ -18,8 +18,9 @@ of finite-field arithmetic — a structure he named the **TKlog**.
 
 This lab runs all three parts of that story against real code:
 
-- a complete, standard-compliant **Kuznyechik** implementation, checked against
-  the worked examples in RFC 7801 §5 before anything else happens;
+- a complete, standard-compliant **Kuznyechik** implementation whose browser gate
+  checks the final RFC 7801 §5.5 encryption and §5.6 decryption results; the
+  repository KAT suite separately covers every §5 example;
 - the **TKlog generator**, ported line by line from Perrin's SAGE script, which
   rebuilds all 256 bytes from `s`, four λ vectors and `cstt` — and never sees
   the published table;
@@ -39,10 +40,11 @@ read rather than deployed.
 
 ## Exhibits
 
-1. **The Cipher.** One LSX round stepped as `state → X[Kᵢ] → S → L`, with
-   changed bytes marked, over any of the nine round keys. A separate control
-   runs the full encryption — nine LSX rounds plus a final round-key XOR, on ten
-   round keys — and the decryption, against the pinned RFC 7801 §5 fixtures.
+1. **The Cipher.** One chained RFC encryption round stepped as
+   `state → X[Kᵢ] → S → L`, with changed bytes marked, over any of the nine round
+   keys. Later selections start from the previous published round state. A
+   separate control compares the final encryption and decryption results with
+   the pinned RFC 7801 §5.5 and §5.6 fixtures.
    Panes 2 and 3 stay locked until this passes.
 2. **The Table.** Two 16×16 grids. The left is π as RFC 7801 §4.1 prints it; the
    right starts empty and fills from the four constants. Matches settle green;
@@ -130,9 +132,10 @@ recommendation is that, until the designers give a detailed account of their
 complete design process, these algorithms should not be used or standardized.
 
 The wider pattern — a constant nobody can explain, inside a standard everybody
-is asked to trust — is why the "nothing up my sleeve" convention exists at all,
-and why AES's S-box is specified as *invert, then apply this affine map* rather
-than as a table.
+is asked to trust — is why the "nothing up my sleeve" convention exists at all.
+FIPS 197 specifies the AES S-box by inversion and a fixed affine transformation,
+and also publishes the resulting values in Table 4; the contrast is that the
+derivation and its constants are part of the published specification.
 
 ## How to Run Locally
 

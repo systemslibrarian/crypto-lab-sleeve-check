@@ -401,6 +401,14 @@ test('the cipher pane names the RFC ciphertext it compared against', async ({ pa
   expect(produced, 'the page must print both sides of the comparison').toBeDefined();
   expect(produced).toBe(printed);
   expect(produced).toBe('7f679d90bebc24305a468d42b9d4edcd');
+
+  await expect(page.locator('#pane-cipher')).toContainText(
+    'This browser control makes two direct comparisons against pinned RFC fixtures',
+  );
+  const reference = page.locator('#kat-trace details');
+  await expect(reference).toContainText('RFC 7801 §5.5 reference trace');
+  await expect(reference).toContainText('repository KAT suite separately compares every intermediate');
+  await expect(page.locator('#pane-cipher')).not.toContainText('matched every RFC 7801 §5 vector');
 });
 
 // ── the gates themselves ────────────────────────────────────────────────────
@@ -439,6 +447,12 @@ test('the probability scale reports the ratio of the two counts it prints', asyn
   expect(shown, 'the sentence and the data-value must be the same figure').toBe(Number(value));
   // Parts sum to whole: the probability IS the ratio of the two counts.
   expect(instances - perms).toBeCloseTo(shown, 1);
+  await expect(page.locator('#pane-claim')).toContainText(
+    'Under uniform sampling from all 8-bit permutations, Perrin estimates',
+  );
+  await expect(page.locator('#pane-claim')).toContainText(
+    'does not assign a probability to an unspecified designer filtering process',
+  );
 });
 
 // ── source traceability: every consequential claim carries a link ──────────

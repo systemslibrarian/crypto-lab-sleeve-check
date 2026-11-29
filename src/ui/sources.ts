@@ -83,7 +83,7 @@ export const SOURCES = {
   fips197: {
     label: 'FIPS 197',
     href: 'https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf',
-    cite: 'FIPS 197 (updated) — the AES specification. §5.1.1 gives the S-box as an inversion followed by one fixed GF(2)-affine map, which is the control this lab uses.',
+    cite: 'FIPS 197 (updated) — the AES specification. §5.1.1 defines the S-box by inversion followed by one fixed GF(2)-affine map, and Table 4 publishes the resulting substitution values.',
   },
 } as const satisfies Record<string, Source>;
 

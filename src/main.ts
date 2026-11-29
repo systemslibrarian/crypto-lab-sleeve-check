@@ -46,7 +46,13 @@ function lockCard(key: PaneKey): HTMLElement {
           'Go to pane 2',
         ];
   const button = el('button', { class: 'act', type: 'button', text: cta });
-  button.addEventListener('click', () => select(key === 'table' ? 'cipher' : 'table'));
+  button.addEventListener('click', () => {
+    const target = key === 'table' ? 'cipher' : 'table';
+    select(target);
+    // The shortcut hides its own pane. Put focus on the visible destination
+    // tab instead of leaving keyboard users attached to a hidden button.
+    tabs.get(target)!.focus();
+  });
   return el('section', { class: 'card card-intro' }, [
     el('h2', { text: heading }),
     el('p', { class: 'lede', text: body }),

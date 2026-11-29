@@ -193,8 +193,9 @@ export function renderClaimPane(root: HTMLElement, progress: LabProgress): void 
                   : 'Run panes 1 and 2 first',
             }),
             everythingGreen
-              ? ' — the cipher matched every RFC 7801 §5 vector, and the rebuild matched all 256 ' +
-                'published bytes with Hamming distance 0. Every check on this page reports success, ' +
+              ? ' — the browser matched the RFC 7801 §5.5 ciphertext and §5.6 recovered plaintext; ' +
+                'the repository KAT suite separately covers all §5 examples. The rebuild matched all ' +
+                '256 published bytes with Hamming distance 0. Every check on this page reports success, ' +
                 'and in exactly that state nothing here breaks Kuznyechik: no key is recovered, no ' +
                 'distinguisher is built, no ciphertext is read.'
               : retired
@@ -341,7 +342,7 @@ export function renderClaimPane(root: HTMLElement, progress: LabProgress): void 
           'data-value': LOG2_TKLOG_PROBABILITY.toFixed(1),
         },
         [
-          el('span', { class: 'k', text: 'probability a random 8-bit permutation is a TKlog' }),
+          el('span', { class: 'k', text: 'Perrin estimate under uniform 8-bit-permutation sampling' }),
           `2^${LOG2_TKLOG_PROBABILITY.toFixed(1)}`,
         ],
       ),
@@ -374,7 +375,8 @@ export function renderClaimPane(root: HTMLElement, progress: LabProgress): void 
       el('h2', { text: 'How unlikely is unlikely' }),
       el('p', { class: 'lede' }, [
         'There are roughly 2^82.6 TKlog instances on 8 bits, against 256! ≈ 2^1684 permutations of ' +
-          'a byte. So a permutation drawn at random is a TKlog with probability about 2^−1601. ' +
+          'a byte. Under uniform sampling from all 8-bit permutations, Perrin estimates the TKlog ' +
+          'family’s share at about 2^−1601. ' +
           'The comparison with a run of lottery wins is Perrin’s; move the scale until one reaches ' +
           'that figure. ',
         el('span', { class: 'src' }, [
@@ -390,10 +392,10 @@ export function renderClaimPane(root: HTMLElement, progress: LabProgress): void 
       el('label', { for: 'lottery-scale' }, ['Consecutive French lottery wins', slider]),
       readout,
       el('p', { class: 'note' }, [
-        `Perrin’s own framing: the chance is comparable to winning the French lottery ${LOTTERY_RUNS} ` +
-          'times in a row. His conclusion from that is that the structure is intentional. Note what ' +
-          'the argument does and does not reach: it is about whether the table was generated this way, ' +
-          'not about why, and not about who. ',
+        `Perrin’s own framing: under that uniform model, the estimate is comparable to winning the ` +
+          `French lottery ${LOTTERY_RUNS} times in a row. He separately argues from that rarity that ` +
+          'the structure is intentional. The count does not assign a probability to an unspecified ' +
+          'designer filtering process or, by itself, establish intent or provenance. ',
         el('span', { class: 'src' }, ['Source: ', cite('faq', 'Perrin\u2019s FAQ, \u00A72.1.3'), '.']),
       ]),
       el('details', {}, [

@@ -37,6 +37,16 @@ test('the critical path works end to end', async ({ page }) => {
   await expect(page.locator('#pane-cipher .stage')).toHaveCount(2);
   await expect(page.locator('#pane-cipher .block-cell.changed').first()).toBeVisible();
 
+  // Round 2 is the published chain, not K_2 applied independently to the
+  // original plaintext. Its starting state is RFC 7801 §5.5's round-1 output.
+  await page.locator('#round-select').selectOption('1');
+  const round2Start = (await page.locator('#pane-cipher .stage').first().locator('.block-cell').allTextContents())
+    .map((cell) => cell.trim().slice(0, 2))
+    .join('')
+    .toLowerCase();
+  expect(round2Start).toBe('e297b686e355b0a1cf4a2f9249140830');
+  await expect(page.locator('#step-caption')).toContainText('Round 2 of 9');
+
   // The gate is real.
   await page.getByRole('tab', { name: /The Table/ }).click();
   await expect(page.locator('#pane-table')).toContainText('Locked until the cipher checks out');
@@ -84,6 +94,15 @@ test('pane 2 keeps its state when you leave and come back', async ({ page }) => 
 
 test('the whole journey is reachable by keyboard alone', async ({ page }) => {
   await page.goto('.');
+
+  // A locked shortcut hides its own pane, so focus must move with the visible
+  // destination instead of remaining on the now-hidden button.
+  await page.getByRole('tab', { name: /The Table/ }).focus();
+  await page.keyboard.press('Enter');
+  await page.getByRole('button', { name: 'Go to pane 1' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('tab', { name: /The Cipher/ })).toBeFocused();
+
   await page.locator('#run-kat').focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('#kat-encrypt')).toHaveAttribute('data-tone', 'pass');

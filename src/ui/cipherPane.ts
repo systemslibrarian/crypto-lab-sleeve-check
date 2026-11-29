@@ -3,7 +3,8 @@
  *
  * Purpose (brief 1.1): prove the implementation is standard-compliant before
  * the exhibit dissects it. One LSX round stepped X[K_i] -> S -> L, then the full
- * encrypt and decrypt run against the pinned RFC 7801 Section 5 fixture.
+ * encrypt and decrypt run against the pinned RFC 7801 Section 5.5 and 5.6
+ * fixtures. The repository KAT suite separately covers the rest of Section 5.
  */
 
 import {
@@ -68,8 +69,8 @@ export function renderCipherPane(root: HTMLElement, onVerified: () => void): voi
       ]),
       el('p', { class: 'lede' }, [
         'That lookup table π is what the rest of this lab is about. Before taking it apart, this ' +
-          'pane checks that the implementation here is the real, standard one — by running the ' +
-          'worked examples printed in RFC 7801 Section 5 and comparing byte for byte.',
+          'pane directly compares the final RFC 7801 §5.5 encryption result and §5.6 decryption ' +
+          'result byte for byte. The repository KAT suite separately covers the other §5 examples.',
       ]),
     ]),
   );
@@ -83,7 +84,11 @@ export function renderCipherPane(root: HTMLElement, onVerified: () => void): voi
   const stageCaption = el('p', { class: 'note', id: 'step-caption' });
 
   function trace() {
-    return traceRound(roundKeys[roundIndex], blockFromHex(V.TEST_PLAINTEXT));
+    // RFC 7801 §5.5 is a chain: round 2 starts from round 1's output, and so on.
+    // Reusing the original plaintext with a later key is a valid isolated LSX
+    // transformation, but it is not the published round selected by this UI.
+    const input = roundIndex === 0 ? V.TEST_PLAINTEXT : V.ENCRYPT_TRACE[roundIndex - 1];
+    return traceRound(roundKeys[roundIndex], blockFromHex(input));
   }
 
   function drawSteps(): void {
@@ -141,8 +146,10 @@ export function renderCipherPane(root: HTMLElement, onVerified: () => void): voi
     el('section', { class: 'card' }, [
       el('h2', { text: 'One round, stepped' }),
       el('p', { class: 'note' }, [
-        'The plaintext is the one RFC 7801 Section 5.5 uses. Bytes that changed at each step are ' +
-          'marked. Blocks are printed the way the RFC prints them: leftmost cell is a₁₅.',
+        'Round 1 starts from RFC 7801 §5.5’s plaintext; every later selection starts from the ' +
+          'previous published LSX output, so the selector follows the RFC’s chained encryption. ' +
+          'Bytes that changed are marked. Blocks are printed the way the RFC prints them: ' +
+          'leftmost cell is a₁₅.',
       ]),
       el('div', { class: 'row' }, [
         el('label', { for: 'round-select' }, ['Round key', roundSelect]),
@@ -159,10 +166,15 @@ export function renderCipherPane(root: HTMLElement, onVerified: () => void): voi
   const decVerdict = verdict('kat-decrypt');
   const traceHost = el('div', { id: 'kat-trace' });
 
-  encVerdict.set('idle', '·', ['Not run yet. Press Run the RFC 7801 vectors.']);
+  encVerdict.set('idle', '·', ['Not run yet. Press Run the RFC 7801 encryption and decryption examples.']);
   decVerdict.set('idle', '·', ['Not run yet.']);
 
-  const runBtn = el('button', { class: 'act', type: 'button', id: 'run-kat', text: 'Run the RFC 7801 vectors' });
+  const runBtn = el('button', {
+    class: 'act',
+    type: 'button',
+    id: 'run-kat',
+    text: 'Run the RFC 7801 encryption and decryption examples',
+  });
 
   runBtn.addEventListener('click', () => {
     const key = keyFromHex(V.TEST_KEY);
@@ -193,9 +205,11 @@ export function renderCipherPane(root: HTMLElement, onVerified: () => void): voi
       );
       traceHost.appendChild(
         el('details', {}, [
-          el('summary', { text: 'All ten intermediate states, as RFC 7801 §5.5 prints them' }),
+          el('summary', { text: 'RFC 7801 §5.5 reference trace — ten published states' }),
           el('p', {}, [
-            'Nine LSX rounds plus a closing X[K₁₀], on ten round keys — not ten full rounds.',
+            'These pinned reference values show the nine LSX outputs and closing X[K₁₀]. The ' +
+              'button above directly compared the final §5.5 ciphertext and §5.6 plaintext; ' +
+              'the repository KAT suite separately compares every intermediate shown here.',
           ]),
           el('ul', { class: 'chips', role: 'list' }, rows),
         ]),
@@ -208,9 +222,10 @@ export function renderCipherPane(root: HTMLElement, onVerified: () => void): voi
     el('section', { class: 'card' }, [
       el('h2', { text: 'The whole cipher, against the published vectors' }),
       el('p', { class: 'note' }, [
-        'Nine LSX rounds and a final key XOR, run against the key, plaintext and ciphertext printed ' +
-          'in RFC 7801 §5.4–§5.6. Those values are pinned as fixtures; they are not produced by ' +
-          'this code. Passing here is what unlocks pane 2.',
+        'This browser control makes two direct comparisons against pinned RFC fixtures: encryption ' +
+          'must reach the §5.5 ciphertext, and decryption must recover the §5.6 plaintext. The ' +
+          'broader repository KAT suite covers the S, R, L, key-schedule and intermediate examples ' +
+          'from §5.1–§5.6. Passing these two browser comparisons unlocks pane 2.',
       ]),
       el('div', { class: 'row' }, [runBtn]),
       el('div', { class: 'stack-gap' }, [encVerdict.node, decVerdict.node]),
