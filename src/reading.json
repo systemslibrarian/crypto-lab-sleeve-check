@@ -1,0 +1,34 @@
+[
+  {
+    "label": "Streebog specification",
+    "citation": "V. Dolmatov (editor), A. Degtyarev. GOST R 34.11-2012: Hash Function. RFC 6986, 2013.",
+    "doi": "10.17487/RFC6986",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "note": "The published GOST R 34.11-2012 hash-function specification."
+  },
+  {
+    "authors": [],
+    "editors": [
+      "V. Dolmatov"
+    ],
+    "title": "GOST R 34.12-2015: Block Cipher \"Kuznyechik\"",
+    "publisher": "RFC Editor",
+    "year": 2016,
+    "doi": "10.17487/RFC7801",
+    "catalogId": null,
+    "identifier": "RFC 7801",
+    "label": "Kuznyechik specification",
+    "note": "The published GOST R 34.12-2015 block-cipher specification.",
+    "checkedUtc": "2026-12-21",
+    "citation": "V. Dolmatov (ed.). GOST R 34.12-2015: Block Cipher \"Kuznyechik\". RFC 7801, 2016."
+  },
+  {
+    "label": "AES comparison construction",
+    "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023.",
+    "doi": "10.6028/NIST.FIPS.197-upd1",
+    "catalogId": "CL11485",
+    "checkedUtc": "2026-12-21",
+    "note": "The defining AES standard for the separate comparison."
+  }
+]
