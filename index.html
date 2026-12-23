@@ -181,16 +181,18 @@
         </aside>
       </div>
 
+      <!-- The exhibit strip: the tablist, one numbered cell per exhibit. The number is
+           aria-hidden, so a screen reader names each tab by its title alone. -->
       <nav class="panes" aria-label="Exhibits">
-        <div class="pane-list" role="tablist" aria-label="Sleeve Check exhibits">
-          <button class="pane-btn" role="tab" id="tab-cipher" aria-selected="true" aria-controls="pane-cipher" data-pane="cipher">
-            <span class="pane-num" aria-hidden="true">1</span> The Cipher
+        <div class="pane-list exhibit-strip" role="tablist" aria-label="Sleeve Check exhibits">
+          <button class="pane-btn exhibit-strip-item" role="tab" id="tab-cipher" aria-selected="true" aria-controls="pane-cipher" data-pane="cipher">
+            <span class="exhibit-strip-num" aria-hidden="true">01</span> The Cipher
           </button>
-          <button class="pane-btn" role="tab" id="tab-table" aria-selected="false" aria-controls="pane-table" data-pane="table" tabindex="-1">
-            <span class="pane-num" aria-hidden="true">2</span> The Table
+          <button class="pane-btn exhibit-strip-item" role="tab" id="tab-table" aria-selected="false" aria-controls="pane-table" data-pane="table" tabindex="-1">
+            <span class="exhibit-strip-num" aria-hidden="true">02</span> The Table
           </button>
-          <button class="pane-btn" role="tab" id="tab-claim" aria-selected="false" aria-controls="pane-claim" data-pane="claim" tabindex="-1">
-            <span class="pane-num" aria-hidden="true">3</span> The Claim
+          <button class="pane-btn exhibit-strip-item" role="tab" id="tab-claim" aria-selected="false" aria-controls="pane-claim" data-pane="claim" tabindex="-1">
+            <span class="exhibit-strip-num" aria-hidden="true">03</span> The Claim
           </button>
         </div>
       </nav>
@@ -235,12 +237,6 @@
 <!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer">
-        <p class="footer-links">
-          Related demos:
-          <a href="https://systemslibrarian.github.io/crypto-lab-world-ciphers/" target="_blank" rel="noopener noreferrer">crypto-lab-world-ciphers</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-world-hashes/" target="_blank" rel="noopener noreferrer">crypto-lab-world-hashes</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/" target="_blank" rel="noopener noreferrer">crypto-lab-aes-modes</a>
-        </p>
         <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
       </footer>
     </div>

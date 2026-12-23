@@ -500,18 +500,18 @@ export async function auditNonText(page: Page, within = 'body *'): Promise<NonTe
       // delineated by one side only — elsewhere in this fleet that reported
       // 1.12:1 for a selected tab whose entire boundary was a 3px
       // `border-bottom` underline, the ARIA tab pattern's normal delineator.
-      // This lab's tabs happen to paint all four sides today; the per-side
-      // walk is what keeps that an implementation detail rather than a
-      // load-bearing assumption.
+      // This lab's tabs paint their top and left sides in every state and
+      // their bottom underline only when selected; the per-side walk is what
+      // measures that correctly rather than by assumption.
       //
       // A side also has to be OPAQUE ENOUGH TO PAINT. `border: 1px solid
       // transparent` is a layout spacer, not a delineator — it reserves the
-      // 1px a coloured state will later occupy so nothing shifts. This page
-      // does not currently use that idiom — every `.pane-btn` carries a real
-      // `--border-strong` edge in both its selected and unselected states —
-      // but the per-side test stays, because it is also what correctly
-      // measures a control bordered on ONE side only, which the version of
-      // this oracle shipped across most of this fleet gets wrong.
+      // 1px a coloured state will later occupy so nothing shifts. The exhibit
+      // strip's tabs use that idiom for their 3px underline, transparent until
+      // a tab is selected, while their top and left edges are real
+      // `--border-strong` lines in both states; the per-side test is also what
+      // correctly measures a control bordered on ONE side only, which the
+      // version of this oracle shipped across most of this fleet gets wrong.
       const SIDES = ['top', 'right', 'bottom', 'left'] as const;
       const paintedSides = SIDES.filter((side) => {
         if (parseFloat(cs.getPropertyValue(`border-${side}-width`) || '0') <= 0) return false;

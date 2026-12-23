@@ -648,8 +648,9 @@ export async function scan(page: Page, label: string): Promise<void> {
   // The landmark four are still wanted because they are best-practice rather
   // than WCAG-tagged, so `withTags` alone does not reach them — and this page
   // has the shape they catch: a sticky `<header role="banner">` above a
-  // `<div id="app">` holding an `<aside class="cl-hero-why">`, two `<nav>`s
-  // (the shared actions and the tablist wrapper), one `<main>` and a footer.
+  // `<div id="app">` holding an `<aside class="cl-hero-why">`, three `<nav>`s
+  // (the shared actions, the exhibit strip's tablist wrapper and Related
+  // demos), one `<main>` and a footer.
   const wcag = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   const landmarks = await new AxeBuilder({ page })
     .withRules([
@@ -872,7 +873,7 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(page.locator('#in-cstt')).toHaveAttribute('aria-invalid', 'false');
   await scanAt('pane 2: reset to Perrin’s constants, back to distance 0');
 
-  // Hover persists after a click, and `.pane-btn:hover` repaints its border.
+  // Hover persists after a click, and `.exhibit-strip-item:hover` repaints its fill.
   await page.getByRole('tab', { name: /The Claim/ }).hover();
   await scanAt('the pane-3 tab hovered');
 

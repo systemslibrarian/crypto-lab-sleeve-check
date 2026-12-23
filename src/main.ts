@@ -131,12 +131,20 @@ for (const key of ORDER) {
   tab.addEventListener('click', () => {
     select(key);
     tab.focus();
+    // A click shows the panel from its top, just under the sticky site header
+    // (the panel's scroll-margin-top). Only on a click: arrow keys keep the
+    // focused tab in view, and the first load does not scroll at all.
+    panels.get(key)!.scrollIntoView({ block: 'start' });
   });
   tab.addEventListener('keydown', (event) => {
-    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-    event.preventDefault();
     const at = ORDER.indexOf(key);
-    const next = ORDER[(at + (event.key === 'ArrowRight' ? 1 : ORDER.length - 1)) % ORDER.length];
+    let next: PaneKey;
+    if (event.key === 'ArrowRight') next = ORDER[(at + 1) % ORDER.length];
+    else if (event.key === 'ArrowLeft') next = ORDER[(at + ORDER.length - 1) % ORDER.length];
+    else if (event.key === 'Home') next = ORDER[0];
+    else if (event.key === 'End') next = ORDER[ORDER.length - 1];
+    else return;
+    event.preventDefault();
     select(next);
     tabs.get(next)!.focus();
   });

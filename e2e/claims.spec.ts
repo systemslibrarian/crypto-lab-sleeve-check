@@ -326,7 +326,11 @@ async function allShippedCopy(page: Page): Promise<string> {
     parts.push((await page.locator('.pane:not([hidden])').textContent()) ?? '');
   }
   parts.push((await page.locator('.cl-hero').textContent()) ?? '');
-  parts.push((await page.locator('.scripture-footer').textContent()) ?? '');
+  // The end of the page: the shared layout moved the old footer's related-demos
+  // line into its own block, so the sweep reads all three end blocks.
+  for (const end of ['#further-reading', '.related-demos', '.scripture-footer']) {
+    parts.push((await page.locator(end).textContent()) ?? '');
+  }
   return parts.join('\n');
 }
 

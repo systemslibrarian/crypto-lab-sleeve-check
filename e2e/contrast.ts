@@ -628,7 +628,7 @@ export async function auditContrast(
      * helpers: the `.verdict-mark` glyph on each verdict, the `.mk` marker
      * inside a matched, mismatched, selected or landed table cell, the `.chg`
      * tag on a byte that changed under a step, the `.swatch` legend squares
-     * and the `.pane-num` ordinals — plus the shared header's two SVG marks,
+     * and the `.exhibit-strip-num` ordinals — plus the shared header's two SVG marks,
      * which carry no text. Each duplicates the words directly beside it, but
      * each is painted in a SEMANTIC ink on a tinted fill, which is why
      * `scan()` runs the whole `aria-hidden` set through this walk with the
