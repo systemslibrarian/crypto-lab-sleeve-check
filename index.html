@@ -205,15 +205,34 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Defining-construction and implementation specifications for the components named below.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
       <li><strong>Streebog specification.</strong> V. Dolmatov (editor), A. Degtyarev. GOST R 34.11-2012: Hash Function. RFC 6986, 2013. <a href="https://doi.org/10.17487/RFC6986" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC6986</a>. The published GOST R 34.11-2012 hash-function specification.</li>
       <li><strong>Kuznyechik specification.</strong> V. Dolmatov (ed.). GOST R 34.12-2015: Block Cipher &quot;Kuznyechik&quot;. RFC 7801, 2016. <a href="https://doi.org/10.17487/RFC7801" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7801</a>. The published GOST R 34.12-2015 block-cipher specification.</li>
+      <li><strong>TKlog structure of π.</strong> L. Perrin. Partitions in the S-Box of Streebog and Kuznyechik. IACR Transactions on Symmetric Cryptology 2019(1), 302–329, 2019. <a href="https://doi.org/10.46586/tosc.v2019.i1.302-329" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2019.i1.302-329</a>. Shows that π is a TKlog, a small family of permutations closely related to finite-field logarithms that send multiplicative cosets of the subfield to additive cosets; the generator and the coset view in The Table port this result, and the paper reports no attack based on it.</li>
+      <li><strong>First decomposition of π.</strong> A. Biryukov, L. Perrin, A. Udovenko. Reverse-Engineering the S-Box of Streebog, Kuznyechik and STRIBOBr1. Advances in Cryptology – EUROCRYPT 2016, Springer, 372–402, 2016. <a href="https://doi.org/10.1007/978-3-662-49890-3_15" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-49890-3_15</a>. Reverse-engineers π into a Feistel-like structure that uses a finite-field multiplication, hidden between two linear layers, and finds that one of its 4-bit components has a probability-1 differential; the first of the two earlier decompositions The Claim cites.</li>
+      <li><strong>Second decomposition of π.</strong> L. Perrin, A. Udovenko. Exponential S-Boxes: a Link Between the S-Boxes of BelT and Kuznyechik/Streebog. IACR Transactions on Symmetric Cryptology 2016(2), 99–124, 2017. <a href="https://doi.org/10.46586/tosc.v2016.i2.99-124" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2016.i2.99-124</a>. Gives a second, completely different decomposition of π, which links it to the S-box of the block cipher BelT through exponential S-boxes; it is the other earlier decomposition The Claim cites, and one reason this lab says that matching bytes identify the function, not how it was built.</li>
+      <li><strong>Anomalies and vector space search.</strong> X. Bonnetain, L. Perrin, S. Tian. Anomalies and Vector Space Search: Tools for S-Box Analysis. Advances in Cryptology – ASIACRYPT 2019, Springer, 196–223, 2019. <a href="https://doi.org/10.1007/978-3-030-34578-5_8" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-34578-5_8</a>. Presents the S-box analysis tools of its title, anomalies and vector space search; the dated record in The Claim cites it as the paper that answers the argument that the structure of π is a coincidence.</li>
+      <li><strong>Partition-based trapdoor ciphers.</strong> A. Bannier, É. Filiol. Partition-Based Trapdoor Ciphers. IntechOpen, 2017. <a href="https://doi.org/10.5772/intechopen.70420" target="_blank" rel="noopener noreferrer">doi:10.5772/intechopen.70420</a>. A book on substitution-permutation block ciphers built to hide a mathematical weakness that lets whoever knows it break the cipher; the reality check in The Claim compares π with the structural condition this line of work states.</li>
       <li><strong>AES comparison construction.</strong> National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. <a href="https://doi.org/10.6028/NIST.FIPS.197-upd1" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.197-upd1</a>. The defining AES standard for the separate comparison.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-world-ciphers/">World Ciphers</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-world-hashes/">World Hashes</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-aes-anatomy/">AES Anatomy</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/">AES Modes</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer">
         <p class="footer-links">

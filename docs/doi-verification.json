@@ -54,6 +54,83 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/197/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.197-upd1",
       "note": "Catalog year is 2001; the DOI and official source identify the 2023 update. The catalog was not edited."
+    },
+    {
+      "catalogId": "CL2420",
+      "doi": "10.46586/tosc.v2019.i1.302-329",
+      "title": "Partitions in the S-Box of Streebog and Kuznyechik",
+      "authors": [
+        "Léo Paul Perrin"
+      ],
+      "year": 2019,
+      "venue": "IACR Transactions on Symmetric Cryptology 2019(1), 302–329",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2019.i1.302-329",
+      "citation": "L. Perrin. Partitions in the S-Box of Streebog and Kuznyechik. IACR Transactions on Symmetric Cryptology 2019(1), 302–329, 2019."
+    },
+    {
+      "catalogId": "CL9797",
+      "doi": "10.1007/978-3-662-49890-3_15",
+      "title": "Reverse-Engineering the S-Box of Streebog, Kuznyechik and STRIBOBr1",
+      "authors": [
+        "Alex Biryukov",
+        "Léo Paul Perrin",
+        "Aleksei Udovenko"
+      ],
+      "year": 2016,
+      "venue": "Advances in Cryptology – EUROCRYPT 2016 (Lecture Notes in Computer Science), 372–402",
+      "publisher": "Springer",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-49890-3_15",
+      "editionNote": "The catalog row's title carries the ePrint suffix \"(Full Version)\"; OpenAlex gives the proceedings title without it. Year and first author match. OpenAlex has no abstract for this DOI; the note was checked against the abstract of OpenAlex's record of the full version (W2490337235), the same paper.",
+      "citation": "A. Biryukov, L. Perrin, A. Udovenko. Reverse-Engineering the S-Box of Streebog, Kuznyechik and STRIBOBr1. Advances in Cryptology – EUROCRYPT 2016, Springer, 372–402, 2016."
+    },
+    {
+      "catalogId": "CL2291",
+      "doi": "10.46586/tosc.v2016.i2.99-124",
+      "title": "Exponential S-Boxes: a Link Between the S-Boxes of BelT and Kuznyechik/Streebog",
+      "authors": [
+        "Léo Paul Perrin",
+        "Aleksei Udovenko"
+      ],
+      "year": 2017,
+      "venue": "IACR Transactions on Symmetric Cryptology 2016(2), 99–124",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2016.i2.99-124",
+      "editionNote": "Issue 2016(2), published 2017-02-03; the catalog and OpenAlex both give 2017. OpenAlex's abstract stops after its first sentences, so the note says only what the title states and what the abstract of Perrin's ToSC 2019(1) paper says about the two earlier decompositions.",
+      "citation": "L. Perrin, A. Udovenko. Exponential S-Boxes: a Link Between the S-Boxes of BelT and Kuznyechik/Streebog. IACR Transactions on Symmetric Cryptology 2016(2), 99–124, 2017."
+    },
+    {
+      "catalogId": "EP2019-0528",
+      "doi": "10.1007/978-3-030-34578-5_8",
+      "title": "Anomalies and Vector Space Search: Tools for S-Box Analysis",
+      "authors": [
+        "Xavier Bonnetain",
+        "Léo Paul Perrin",
+        "Shizhu Tian"
+      ],
+      "year": 2019,
+      "venue": "Advances in Cryptology – ASIACRYPT 2019 (Lecture Notes in Computer Science), 196–223",
+      "publisher": "Springer",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-34578-5_8",
+      "editionNote": "The catalog row's title carries the ePrint suffix \"(Full Version)\" (ePrint 2019/528); OpenAlex gives the proceedings title without it. Year and first author match. OpenAlex has no abstract for this paper, so the note says only what the title states and how the lab's own record cites the paper.",
+      "citation": "X. Bonnetain, L. Perrin, S. Tian. Anomalies and Vector Space Search: Tools for S-Box Analysis. Advances in Cryptology – ASIACRYPT 2019, Springer, 196–223, 2019."
+    },
+    {
+      "catalogId": "EP2016-0493",
+      "doi": "10.5772/intechopen.70420",
+      "title": "Partition-Based Trapdoor Ciphers",
+      "authors": [
+        "Arnaud Bannier",
+        "Éric Filiol"
+      ],
+      "year": 2017,
+      "publisher": "IntechOpen",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.5772/intechopen.70420",
+      "editionNote": "The catalog row gives the 2016 ePrint year (2016/493) and three authors (Bannier, Bodin, Filiol) and carries this DOI; OpenAlex resolves it to the 2017 IntechOpen book by Bannier and Filiol, which the reading cites. Title and first author match the catalog row.",
+      "citation": "A. Bannier, É. Filiol. Partition-Based Trapdoor Ciphers. IntechOpen, 2017."
     }
   ]
 }

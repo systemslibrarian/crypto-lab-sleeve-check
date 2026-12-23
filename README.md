@@ -161,15 +161,6 @@ npm run check:links    # re-check that every cited source still resolves
 
 `test:flows` needs the other engines: `npx playwright install firefox webkit`.
 
-## Related Demos
-
-- [crypto-lab-world-ciphers](https://systemslibrarian.github.io/crypto-lab-world-ciphers/)
-  — Kuznyechik side by side with Camellia, ARIA, SM4 and AES.
-- [crypto-lab-world-hashes](https://systemslibrarian.github.io/crypto-lab-world-hashes/)
-  — Streebog alongside SM3, Kupyna, SHA-256 and SHA-3.
-- [crypto-lab-aes-modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/)
-  — what the AES S-box is used inside.
-
 ## Build & Verify
 
 **186 tests, all executed in CI: 91 Vitest + 31 Playwright claims + 26 verdict-coverage checks + 36 cross-browser flow runs + 2 axe gates.**
@@ -428,20 +419,38 @@ document says so rather than implying coverage automation cannot provide.
   [eprint 2019/528](https://eprint.iacr.org/2019/528).
 - FIPS 197 — the AES S-box, used here as the control.
 
----
-
-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Streebog specification.** V. Dolmatov (editor), A. Degtyarev. GOST R 34.11-2012: Hash Function. RFC 6986, 2013. [doi:10.17487/RFC6986](https://doi.org/10.17487/RFC6986). The published GOST R 34.11-2012 hash-function specification.
 - **Kuznyechik specification.** V. Dolmatov (ed.). GOST R 34.12-2015: Block Cipher "Kuznyechik". RFC 7801, 2016. [doi:10.17487/RFC7801](https://doi.org/10.17487/RFC7801). The published GOST R 34.12-2015 block-cipher specification.
+- **TKlog structure of π.** L. Perrin. Partitions in the S-Box of Streebog and Kuznyechik. IACR Transactions on Symmetric Cryptology 2019(1), 302–329, 2019. [doi:10.46586/tosc.v2019.i1.302-329](https://doi.org/10.46586/tosc.v2019.i1.302-329). Shows that π is a TKlog, a small family of permutations closely related to finite-field logarithms that send multiplicative cosets of the subfield to additive cosets; the generator and the coset view in The Table port this result, and the paper reports no attack based on it.
+- **First decomposition of π.** A. Biryukov, L. Perrin, A. Udovenko. Reverse-Engineering the S-Box of Streebog, Kuznyechik and STRIBOBr1. Advances in Cryptology – EUROCRYPT 2016, Springer, 372–402, 2016. [doi:10.1007/978-3-662-49890-3_15](https://doi.org/10.1007/978-3-662-49890-3_15). Reverse-engineers π into a Feistel-like structure that uses a finite-field multiplication, hidden between two linear layers, and finds that one of its 4-bit components has a probability-1 differential; the first of the two earlier decompositions The Claim cites.
+- **Second decomposition of π.** L. Perrin, A. Udovenko. Exponential S-Boxes: a Link Between the S-Boxes of BelT and Kuznyechik/Streebog. IACR Transactions on Symmetric Cryptology 2016(2), 99–124, 2017. [doi:10.46586/tosc.v2016.i2.99-124](https://doi.org/10.46586/tosc.v2016.i2.99-124). Gives a second, completely different decomposition of π, which links it to the S-box of the block cipher BelT through exponential S-boxes; it is the other earlier decomposition The Claim cites, and one reason this lab says that matching bytes identify the function, not how it was built.
+- **Anomalies and vector space search.** X. Bonnetain, L. Perrin, S. Tian. Anomalies and Vector Space Search: Tools for S-Box Analysis. Advances in Cryptology – ASIACRYPT 2019, Springer, 196–223, 2019. [doi:10.1007/978-3-030-34578-5_8](https://doi.org/10.1007/978-3-030-34578-5_8). Presents the S-box analysis tools of its title, anomalies and vector space search; the dated record in The Claim cites it as the paper that answers the argument that the structure of π is a coincidence.
+- **Partition-based trapdoor ciphers.** A. Bannier, É. Filiol. Partition-Based Trapdoor Ciphers. IntechOpen, 2017. [doi:10.5772/intechopen.70420](https://doi.org/10.5772/intechopen.70420). A book on substitution-permutation block ciphers built to hide a mathematical weakness that lets whoever knows it break the cipher; the reality check in The Claim compares π with the structural condition this line of work states.
 - **AES comparison construction.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). The defining AES standard for the separate comparison.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [World Ciphers](https://systemslibrarian.github.io/crypto-lab-world-ciphers/)
+- [World Hashes](https://systemslibrarian.github.io/crypto-lab-world-hashes/)
+- [AES Anatomy](https://systemslibrarian.github.io/crypto-lab-aes-anatomy/)
+- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
